@@ -1,0 +1,10 @@
+{
+  "name": "keymeter",
+  "version": "1.1.0",
+  "description": "A dependency-free password strength & entropy meter",
+  "main": "src/index.js",
+  "bin": { "keymeter": "bin/keymeter.js" },
+  "scripts": { "test": "node test/run.js" },
+  "keywords": ["password", "strength", "entropy", "security"],
+  "license": "MIT"
+}
