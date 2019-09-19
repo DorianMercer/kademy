@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('assert');
+const { maxRepeat, maxSequence, warnings } = require('../src/patterns');
+assert.strictEqual(maxRepeat('aaab'), 3);
+assert.strictEqual(maxRepeat('abcd'), 1);
+assert.strictEqual(maxSequence('abcde'), 5);
+assert.strictEqual(maxSequence('4321'), 4);
+assert.ok(warnings('aaa').indexOf('Avoid repeated characters') >= 0);
+assert.ok(warnings('123456').length > 0);
+console.log('  patterns ok');
