@@ -1,0 +1,6 @@
+{
+  "root": true,
+  "parserOptions": { "ecmaVersion": 2018, "sourceType": "script" },
+  "env": { "browser": true, "node": true, "es2018": true },
+  "extends": "eslint:recommended"
+}
