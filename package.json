@@ -1,0 +1,11 @@
+{
+  "name": "kademy",
+  "version": "1.2.0",
+  "description": "An online-learning platform: course marketplace, LMS, gradebook and certificates",
+  "main": "src/index.js",
+  "scripts": { "test": "node test/run.js", "start": "node src/http/server.js", "lint": "eslint src test" },
+  "dependencies": { "express": "^4.17.1" },
+  "devDependencies": { "eslint": "^7.32.0" },
+  "engines": { "node": ">=14" },
+  "license": "MIT"
+}
