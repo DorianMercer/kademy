@@ -1,0 +1,22 @@
+'use strict';
+
+// Repository for `courses`.
+function create(store, data) {
+  return store.insert('courses', {
+    org_id: data.org_id,
+    category_id: data.category_id,
+    instructor_id: data.instructor_id,
+    title: data.title,
+    slug: data.slug,
+    level: data.level,
+    price_cents: data.price_cents,
+    status: data.status,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('courses', id);
+}
+
+module.exports = { create, get };
