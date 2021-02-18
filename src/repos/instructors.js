@@ -28,4 +28,8 @@ function byEmail(store, email) {
   return store.findOne('instructors', (i) => i.email === email);
 }
 
-module.exports = { create, get, list, byOrg, byEmail };
+function update(store, id, patch) {
+  return store.update('instructors', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, byEmail, update };
