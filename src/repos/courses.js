@@ -35,4 +35,8 @@ function byInstructor(store, instructorId) {
   return store.find('courses', (c) => c.instructor_id === instructorId);
 }
 
-module.exports = { create, get, list, byOrg, byCategory, byInstructor };
+function update(store, id, patch) {
+  return store.update('courses', id, patch);
+}
+
+module.exports = { create, get, list, byOrg, byCategory, byInstructor, update };
