@@ -39,4 +39,8 @@ function update(store, id, patch) {
   return store.update('courses', id, patch);
 }
 
-module.exports = { create, get, list, byOrg, byCategory, byInstructor, update };
+function remove(store, id) {
+  return store.remove('courses', id);
+}
+
+module.exports = { create, get, list, byOrg, byCategory, byInstructor, update, remove };
