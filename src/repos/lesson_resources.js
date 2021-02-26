@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `lesson_resources`.
+function create(store, data) {
+  return store.insert('lesson_resources', {
+    lesson_id: data.lesson_id,
+    name: data.name,
+    url: data.url,
+    kind: data.kind,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('lesson_resources', id);
+}
+
+module.exports = { create, get };
