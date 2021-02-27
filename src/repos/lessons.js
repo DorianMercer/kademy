@@ -21,4 +21,8 @@ function list(store) {
   return store.all('lessons');
 }
 
-module.exports = { create, get, list };
+function byModule(store, moduleId) {
+  return store.find('lessons', (l) => l.module_id === moduleId).sort((a,b)=> a.position - b.position);
+}
+
+module.exports = { create, get, list, byModule };
