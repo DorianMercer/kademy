@@ -25,4 +25,8 @@ function byModule(store, moduleId) {
   return store.find('lessons', (l) => l.module_id === moduleId).sort((a,b)=> a.position - b.position);
 }
 
-module.exports = { create, get, list, byModule };
+function update(store, id, patch) {
+  return store.update('lessons', id, patch);
+}
+
+module.exports = { create, get, list, byModule, update };
