@@ -19,4 +19,8 @@ function list(store) {
   return store.all('lesson_resources');
 }
 
-module.exports = { create, get, list };
+function byLesson(store, lessonId) {
+  return store.find('lesson_resources', (r) => r.lesson_id === lessonId);
+}
+
+module.exports = { create, get, list, byLesson };
