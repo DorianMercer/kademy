@@ -23,4 +23,8 @@ function byLesson(store, lessonId) {
   return store.find('lesson_resources', (r) => r.lesson_id === lessonId);
 }
 
-module.exports = { create, get, list, byLesson };
+function update(store, id, patch) {
+  return store.update('lesson_resources', id, patch);
+}
+
+module.exports = { create, get, list, byLesson, update };
