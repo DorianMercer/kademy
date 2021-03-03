@@ -1,0 +1,6 @@
+CREATE TABLE modules (
+  id BIGSERIAL PRIMARY KEY,
+  course_id BIGINT NOT NULL REFERENCES courses(id),
+  title TEXT NOT NULL,
+  position INT NOT NULL DEFAULT 0
+);
