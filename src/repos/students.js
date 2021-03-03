@@ -23,4 +23,8 @@ function byOrg(store, orgId) {
   return store.find('students', (s) => s.org_id === orgId);
 }
 
-module.exports = { create, get, list, byOrg };
+function byEmail(store, email) {
+  return store.findOne('students', (s) => s.email === email);
+}
+
+module.exports = { create, get, list, byOrg, byEmail };
