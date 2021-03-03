@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('lesson_resources', id, patch);
 }
 
-module.exports = { create, get, list, byLesson, update };
+function remove(store, id) {
+  return store.remove('lesson_resources', id);
+}
+
+module.exports = { create, get, list, byLesson, update, remove };
