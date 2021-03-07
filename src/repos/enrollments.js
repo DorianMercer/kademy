@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `enrollments`.
+function create(store, data) {
+  return store.insert('enrollments', {
+    course_id: data.course_id,
+    student_id: data.student_id,
+    status: data.status,
+    enrolled_on: data.enrolled_on,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('enrollments', id);
+}
+
+module.exports = { create, get };
