@@ -19,4 +19,8 @@ function list(store) {
   return store.all('lesson_progress');
 }
 
-module.exports = { create, get, list };
+function byEnrollment(store, enrollmentId) {
+  return store.find('lesson_progress', (p) => p.enrollment_id === enrollmentId);
+}
+
+module.exports = { create, get, list, byEnrollment };
