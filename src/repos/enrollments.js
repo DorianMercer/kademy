@@ -23,4 +23,8 @@ function byCourse(store, courseId) {
   return store.find('enrollments', (e) => e.course_id === courseId);
 }
 
-module.exports = { create, get, list, byCourse };
+function forStudent(store, studentId) {
+  return store.find('enrollments', (e) => e.student_id === studentId);
+}
+
+module.exports = { create, get, list, byCourse, forStudent };
