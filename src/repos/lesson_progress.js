@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('lesson_progress', id, patch);
 }
 
-module.exports = { create, get, list, byEnrollment, update };
+function remove(store, id) {
+  return store.remove('lesson_progress', id);
+}
+
+module.exports = { create, get, list, byEnrollment, update, remove };
