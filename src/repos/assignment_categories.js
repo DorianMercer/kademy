@@ -1,0 +1,18 @@
+'use strict';
+
+// Repository for `assignment_categories`.
+function create(store, data) {
+  return store.insert('assignment_categories', {
+    course_id: data.course_id,
+    name: data.name,
+    weight_pct: data.weight_pct,
+    drop_lowest: data.drop_lowest,
+    createdAt: data.createdAt || new Date().toISOString(),
+  });
+}
+
+function get(store, id) {
+  return store.get('assignment_categories', id);
+}
+
+module.exports = { create, get };
