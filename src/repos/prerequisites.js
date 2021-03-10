@@ -17,4 +17,8 @@ function list(store) {
   return store.all('prerequisites');
 }
 
-module.exports = { create, get, list };
+function byCourse(store, courseId) {
+  return store.find('prerequisites', (p) => p.course_id === courseId);
+}
+
+module.exports = { create, get, list, byCourse };
