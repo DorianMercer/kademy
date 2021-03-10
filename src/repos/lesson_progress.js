@@ -23,4 +23,8 @@ function byEnrollment(store, enrollmentId) {
   return store.find('lesson_progress', (p) => p.enrollment_id === enrollmentId);
 }
 
-module.exports = { create, get, list, byEnrollment };
+function update(store, id, patch) {
+  return store.update('lesson_progress', id, patch);
+}
+
+module.exports = { create, get, list, byEnrollment, update };
