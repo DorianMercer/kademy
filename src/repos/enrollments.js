@@ -27,4 +27,8 @@ function forStudent(store, studentId) {
   return store.find('enrollments', (e) => e.student_id === studentId);
 }
 
-module.exports = { create, get, list, byCourse, forStudent };
+function update(store, id, patch) {
+  return store.update('enrollments', id, patch);
+}
+
+module.exports = { create, get, list, byCourse, forStudent, update };
