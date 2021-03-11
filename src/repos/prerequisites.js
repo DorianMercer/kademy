@@ -21,4 +21,8 @@ function byCourse(store, courseId) {
   return store.find('prerequisites', (p) => p.course_id === courseId);
 }
 
-module.exports = { create, get, list, byCourse };
+function update(store, id, patch) {
+  return store.update('prerequisites', id, patch);
+}
+
+module.exports = { create, get, list, byCourse, update };
