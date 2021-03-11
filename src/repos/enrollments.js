@@ -31,4 +31,8 @@ function update(store, id, patch) {
   return store.update('enrollments', id, patch);
 }
 
-module.exports = { create, get, list, byCourse, forStudent, update };
+function remove(store, id) {
+  return store.remove('enrollments', id);
+}
+
+module.exports = { create, get, list, byCourse, forStudent, update, remove };
