@@ -15,4 +15,8 @@ function get(store, id) {
   return store.get('assignment_categories', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('assignment_categories');
+}
+
+module.exports = { create, get, list };
