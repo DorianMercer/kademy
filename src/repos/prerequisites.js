@@ -25,4 +25,8 @@ function update(store, id, patch) {
   return store.update('prerequisites', id, patch);
 }
 
-module.exports = { create, get, list, byCourse, update };
+function remove(store, id) {
+  return store.remove('prerequisites', id);
+}
+
+module.exports = { create, get, list, byCourse, update, remove };
