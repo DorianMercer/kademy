@@ -23,4 +23,8 @@ function byCourse(store, courseId) {
   return store.find('assignment_categories', (c) => c.course_id === courseId);
 }
 
-module.exports = { create, get, list, byCourse };
+function update(store, id, patch) {
+  return store.update('assignment_categories', id, patch);
+}
+
+module.exports = { create, get, list, byCourse, update };
