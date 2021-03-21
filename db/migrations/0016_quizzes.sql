@@ -1,0 +1,6 @@
+CREATE TABLE quizzes (
+  id BIGSERIAL PRIMARY KEY,
+  module_id BIGINT NOT NULL REFERENCES modules(id),
+  title TEXT NOT NULL,
+  pass_pct NUMERIC NOT NULL DEFAULT 70
+);
