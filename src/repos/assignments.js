@@ -21,4 +21,8 @@ function list(store) {
   return store.all('assignments');
 }
 
-module.exports = { create, get, list };
+function byCourse(store, courseId) {
+  return store.find('assignments', (a) => a.course_id === courseId);
+}
+
+module.exports = { create, get, list, byCourse };
