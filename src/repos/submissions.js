@@ -20,4 +20,8 @@ function list(store) {
   return store.all('submissions');
 }
 
-module.exports = { create, get, list };
+function byAssignment(store, assignmentId) {
+  return store.find('submissions', (s) => s.assignment_id === assignmentId);
+}
+
+module.exports = { create, get, list, byAssignment };
