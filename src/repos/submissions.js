@@ -24,4 +24,8 @@ function byAssignment(store, assignmentId) {
   return store.find('submissions', (s) => s.assignment_id === assignmentId);
 }
 
-module.exports = { create, get, list, byAssignment };
+function byStudent(store, studentId) {
+  return store.find('submissions', (s) => s.student_id === studentId);
+}
+
+module.exports = { create, get, list, byAssignment, byStudent };
