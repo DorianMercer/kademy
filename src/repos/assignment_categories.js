@@ -27,4 +27,8 @@ function update(store, id, patch) {
   return store.update('assignment_categories', id, patch);
 }
 
-module.exports = { create, get, list, byCourse, update };
+function remove(store, id) {
+  return store.remove('assignment_categories', id);
+}
+
+module.exports = { create, get, list, byCourse, update, remove };
