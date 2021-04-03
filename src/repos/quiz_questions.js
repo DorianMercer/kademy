@@ -18,4 +18,8 @@ function list(store) {
   return store.all('quiz_questions');
 }
 
-module.exports = { create, get, list };
+function byQuiz(store, quizId) {
+  return store.find('quiz_questions', (q) => q.quiz_id === quizId).sort((a,b)=> a.position - b.position);
+}
+
+module.exports = { create, get, list, byQuiz };
