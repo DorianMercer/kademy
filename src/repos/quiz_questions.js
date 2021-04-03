@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('quiz_questions', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('quiz_questions');
+}
+
+module.exports = { create, get, list };
