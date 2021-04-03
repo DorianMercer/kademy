@@ -28,4 +28,8 @@ function byStudent(store, studentId) {
   return store.find('submissions', (s) => s.student_id === studentId);
 }
 
-module.exports = { create, get, list, byAssignment, byStudent };
+function update(store, id, patch) {
+  return store.update('submissions', id, patch);
+}
+
+module.exports = { create, get, list, byAssignment, byStudent, update };
