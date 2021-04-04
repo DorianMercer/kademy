@@ -32,4 +32,8 @@ function update(store, id, patch) {
   return store.update('submissions', id, patch);
 }
 
-module.exports = { create, get, list, byAssignment, byStudent, update };
+function remove(store, id) {
+  return store.remove('submissions', id);
+}
+
+module.exports = { create, get, list, byAssignment, byStudent, update, remove };
