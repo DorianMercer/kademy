@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('quiz_questions', id, patch);
 }
 
-module.exports = { create, get, list, byQuiz, update };
+function remove(store, id) {
+  return store.remove('quiz_questions', id);
+}
+
+module.exports = { create, get, list, byQuiz, update, remove };
