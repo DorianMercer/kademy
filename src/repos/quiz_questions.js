@@ -22,4 +22,8 @@ function byQuiz(store, quizId) {
   return store.find('quiz_questions', (q) => q.quiz_id === quizId).sort((a,b)=> a.position - b.position);
 }
 
-module.exports = { create, get, list, byQuiz };
+function update(store, id, patch) {
+  return store.update('quiz_questions', id, patch);
+}
+
+module.exports = { create, get, list, byQuiz, update };
