@@ -19,4 +19,8 @@ function list(store) {
   return store.all('quiz_attempts');
 }
 
-module.exports = { create, get, list };
+function byStudent(store, studentId) {
+  return store.find('quiz_attempts', (a) => a.student_id === studentId);
+}
+
+module.exports = { create, get, list, byStudent };
