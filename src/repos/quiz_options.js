@@ -22,4 +22,8 @@ function byQuestion(store, questionId) {
   return store.find('quiz_options', (o) => o.question_id === questionId);
 }
 
-module.exports = { create, get, list, byQuestion };
+function update(store, id, patch) {
+  return store.update('quiz_options', id, patch);
+}
+
+module.exports = { create, get, list, byQuestion, update };
