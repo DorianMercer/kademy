@@ -19,4 +19,8 @@ function list(store) {
   return store.all('certificates');
 }
 
-module.exports = { create, get, list };
+function byEnrollment(store, enrollmentId) {
+  return store.find('certificates', (c) => c.enrollment_id === enrollmentId);
+}
+
+module.exports = { create, get, list, byEnrollment };
