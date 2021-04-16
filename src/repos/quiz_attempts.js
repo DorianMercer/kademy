@@ -23,4 +23,8 @@ function byStudent(store, studentId) {
   return store.find('quiz_attempts', (a) => a.student_id === studentId);
 }
 
-module.exports = { create, get, list, byStudent };
+function update(store, id, patch) {
+  return store.update('quiz_attempts', id, patch);
+}
+
+module.exports = { create, get, list, byStudent, update };
