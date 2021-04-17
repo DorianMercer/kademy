@@ -19,4 +19,8 @@ function list(store) {
   return store.all('reviews');
 }
 
-module.exports = { create, get, list };
+function byCourse(store, courseId) {
+  return store.find('reviews', (r) => r.course_id === courseId);
+}
+
+module.exports = { create, get, list, byCourse };
