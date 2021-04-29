@@ -14,4 +14,8 @@ function get(store, id) {
   return store.get('discussion_posts', id);
 }
 
-module.exports = { create, get };
+function list(store) {
+  return store.all('discussion_posts');
+}
+
+module.exports = { create, get, list };
