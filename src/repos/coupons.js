@@ -20,4 +20,8 @@ function list(store) {
   return store.all('coupons');
 }
 
-module.exports = { create, get, list };
+function byCourse(store, courseId) {
+  return store.find('coupons', (c) => c.course_id === courseId);
+}
+
+module.exports = { create, get, list, byCourse };
