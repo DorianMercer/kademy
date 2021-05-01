@@ -18,4 +18,8 @@ function list(store) {
   return store.all('discussion_posts');
 }
 
-module.exports = { create, get, list };
+function byDiscussion(store, discussionId) {
+  return store.find('discussion_posts', (p) => p.discussion_id === discussionId);
+}
+
+module.exports = { create, get, list, byDiscussion };
