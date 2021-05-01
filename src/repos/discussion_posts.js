@@ -22,4 +22,8 @@ function byDiscussion(store, discussionId) {
   return store.find('discussion_posts', (p) => p.discussion_id === discussionId);
 }
 
-module.exports = { create, get, list, byDiscussion };
+function update(store, id, patch) {
+  return store.update('discussion_posts', id, patch);
+}
+
+module.exports = { create, get, list, byDiscussion, update };
