@@ -22,4 +22,8 @@ function byLesson(store, lessonId) {
   return store.find('discussions', (d) => d.lesson_id === lessonId);
 }
 
-module.exports = { create, get, list, byLesson };
+function update(store, id, patch) {
+  return store.update('discussions', id, patch);
+}
+
+module.exports = { create, get, list, byLesson, update };
