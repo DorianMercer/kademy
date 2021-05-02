@@ -24,4 +24,8 @@ function byCourse(store, courseId) {
   return store.find('coupons', (c) => c.course_id === courseId);
 }
 
-module.exports = { create, get, list, byCourse };
+function byCode(store, code) {
+  return store.findOne('coupons', (c) => c.code === code);
+}
+
+module.exports = { create, get, list, byCourse, byCode };
