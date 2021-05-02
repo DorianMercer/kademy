@@ -26,4 +26,8 @@ function update(store, id, patch) {
   return store.update('discussions', id, patch);
 }
 
-module.exports = { create, get, list, byLesson, update };
+function remove(store, id) {
+  return store.remove('discussions', id);
+}
+
+module.exports = { create, get, list, byLesson, update, remove };
