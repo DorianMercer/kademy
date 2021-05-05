@@ -28,4 +28,8 @@ function byCode(store, code) {
   return store.findOne('coupons', (c) => c.code === code);
 }
 
-module.exports = { create, get, list, byCourse, byCode };
+function update(store, id, patch) {
+  return store.update('coupons', id, patch);
+}
+
+module.exports = { create, get, list, byCourse, byCode, update };
