@@ -1,0 +1,16 @@
+'use strict';
+const { Store } = require('../src/store');
+const modules = require('../src/repos/modules');
+const lessons = require('../src/repos/lessons');
+const progress = require('../src/repos/lesson_progress');
+const { completion } = require('../src/services/progress');
+const store = new Store();
+const m = modules.create(store, { course_id: 1, title: 'M1', position: 0 });
+const l1 = lessons.create(store, { module_id: m.id, title: 'L1', kind: 'video', duration_seconds: 300, position: 0, published: true });
+const l2 = lessons.create(store, { module_id: m.id, title: 'L2', kind: 'video', duration_seconds: 300, position: 1, published: true });
+lessons.create(store, { module_id: m.id, title: 'Draft', kind: 'video', duration_seconds: 0, position: 2, published: false });
+const enr = { id: 55, course_id: 1, student_id: 7 };
+progress.create(store, { enrollment_id: 55, lesson_id: l1.id, completed: true, seconds_watched: 300 });
+check(completion(store, enr) === 50, 'one of two published lessons done = 50%');
+progress.create(store, { enrollment_id: 55, lesson_id: l2.id, completed: true, seconds_watched: 300 });
+check(completion(store, enr) === 100, 'both published lessons done = 100% (draft excluded)');
