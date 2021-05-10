@@ -1,8 +1,15 @@
 'use strict';
 const { Store } = require('../src/store');
-const repo = require('../src/repos/prerequisites');
-
+const prereqs = require('../src/repos/prerequisites');
+const enrollments = require('../src/repos/enrollments');
+const { allPrereqs, canEnroll, learningPath } = require('../src/services/prerequisites');
 const store = new Store();
-const row = repo.create(store, { course_id: 1, requires_course_id: 1 });
-check(repo.get(store, row.id).id === row.id, 'prerequisites create/get');
-check(repo.list(store).length === 1, 'prerequisites list');
+prereqs.create(store, { course_id: 2, requires_course_id: 1 });
+prereqs.create(store, { course_id: 3, requires_course_id: 2 });
+check(allPrereqs(store, 3).sort((a, b) => a - b).join(',') === '1,2', 'transitive prerequisites');
+const chk = canEnroll(store, 7, 3);
+check(chk.ok === false && chk.missing.length === 2, 'cannot enrol without prereqs');
+enrollments.create(store, { course_id: 1, student_id: 7, status: 'completed' });
+enrollments.create(store, { course_id: 2, student_id: 7, status: 'completed' });
+check(canEnroll(store, 7, 3).ok === true, 'can enrol once prereqs completed');
+check(learningPath(store, [3, 1, 2]).join(',') === '1,2,3', 'topological learning path');
