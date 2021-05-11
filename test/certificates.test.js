@@ -1,8 +1,22 @@
 'use strict';
 const { Store } = require('../src/store');
-const repo = require('../src/repos/certificates');
-
+const modules = require('../src/repos/modules');
+const lessons = require('../src/repos/lessons');
+const progress = require('../src/repos/lesson_progress');
+const categories = require('../src/repos/assignment_categories');
+const assignments = require('../src/repos/assignments');
+const submissions = require('../src/repos/submissions');
+const { eligible, issue } = require('../src/services/certificates');
 const store = new Store();
-const row = repo.create(store, { enrollment_id: 1, serial: 'sample', grade_pct: 'sample', issued_on: 'sample' });
-check(repo.get(store, row.id).id === row.id, 'certificates create/get');
-check(repo.list(store).length === 1, 'certificates list');
+const m = modules.create(store, { course_id: 1, title: 'M', position: 0 });
+const l = lessons.create(store, { module_id: m.id, title: 'L', kind: 'video', duration_seconds: 60, position: 0, published: true });
+const cat = categories.create(store, { course_id: 1, name: 'All', weight_pct: 100, drop_lowest: 0 });
+const a = assignments.create(store, { course_id: 1, category_id: cat.id, title: 'A', points: 100, late_penalty_pct: 0 });
+const enr = { id: 9, course_id: 1, student_id: 4 };
+submissions.create(store, { assignment_id: a.id, student_id: 4, points_awarded: 90, late: false });
+check(eligible(store, enr) === false, 'not complete -> not eligible');
+progress.create(store, { enrollment_id: 9, lesson_id: l.id, completed: true, seconds_watched: 60 });
+check(eligible(store, enr) === true, 'complete + passing grade -> eligible');
+const cert = issue(store, enr, '2021-05-01');
+check(cert && cert.serial === 'CERT-9', 'certificate issued');
+check(issue(store, enr, '2021-05-01').id === cert.id, 'issue is idempotent');
