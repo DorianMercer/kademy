@@ -1,0 +1,17 @@
+'use strict';
+const { Store } = require('../src/store');
+const courses = require('../src/repos/courses');
+const enrollments = require('../src/repos/enrollments');
+const reviews = require('../src/repos/reviews');
+const { rating, enrollmentCount, popular } = require('../src/services/catalog');
+const store = new Store();
+const c1 = courses.create(store, { org_id: 1, category_id: 1, instructor_id: 1, title: 'C1', slug: 'c1', level: 'beginner', price_cents: 0, status: 'published' });
+const c2 = courses.create(store, { org_id: 1, category_id: 1, instructor_id: 1, title: 'C2', slug: 'c2', level: 'beginner', price_cents: 0, status: 'published' });
+enrollments.create(store, { course_id: c1.id, student_id: 1, status: 'active' });
+enrollments.create(store, { course_id: c1.id, student_id: 2, status: 'active' });
+enrollments.create(store, { course_id: c2.id, student_id: 3, status: 'active' });
+reviews.create(store, { course_id: c1.id, student_id: 1, stars: 4 });
+reviews.create(store, { course_id: c1.id, student_id: 2, stars: 5 });
+check(rating(store, c1.id) === 4.5, 'mean star rating');
+check(enrollmentCount(store, c1.id) === 2, 'enrollment count');
+check(popular(store, 1, 5)[0].course.id === c1.id, 'most enrolled ranks first');
