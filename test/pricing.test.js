@@ -1,0 +1,10 @@
+'use strict';
+const { Store } = require('../src/store');
+const coupons = require('../src/repos/coupons');
+const { priceWithCoupon, resolve } = require('../src/services/pricing');
+const store = new Store();
+const c = coupons.create(store, { course_id: 1, code: 'SAVE20', percent_off: 20, max_redemptions: 2, times_redeemed: 0 });
+check(priceWithCoupon({ price_cents: 10000 }, c) === 8000, '20% off');
+const maxed = coupons.create(store, { course_id: 1, code: 'DONE', percent_off: 50, max_redemptions: 1, times_redeemed: 1 });
+check(priceWithCoupon({ price_cents: 10000 }, maxed) === 10000, 'exhausted coupon does not apply');
+check(resolve(store, 'SAVE20').id === c.id, 'resolve by code');
